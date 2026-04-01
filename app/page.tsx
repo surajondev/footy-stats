@@ -6,7 +6,7 @@ const page = () => {
     <div className="grid grid-cols-2 gap-4 py-10">
       {seasonList?.map((season: any) => {
         return (
-          <Link href={`/season/${season?.id}`}>
+          <Link key={season?.id} href={`/season/${season?.id}`}>
             <div className="bg-[#131B2E] rounded-lg p-6 space-y-6 cursor-pointer">
               <div className="bg-[rgba(104,219,169,0.2)] text-[#68DBA9] py-1 px-3 rounded-full w-fit">
                 <p className="text-sm">Premier League</p>

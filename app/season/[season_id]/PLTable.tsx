@@ -1,6 +1,7 @@
 "use client";
 
 import CustomTable from "@/components/ui/custom/CustomTable";
+import { useAppContext } from "@/context/AppContext";
 import { useRouter } from "next/navigation";
 
 const header = [
@@ -40,16 +41,24 @@ const header = [
 ];
 
 const PLTable = ({ data, season_id }: { data: any; season_id: any }) => {
+  const leagueTable = data?.data?.data?.league_table;
   const router = useRouter();
+  const { setCurrentSeasonTeamList, setCurrentTeam } = useAppContext();
 
   return (
     <div className="py-10">
       <CustomTable
         header={header}
-        data={data?.data?.data?.league_table}
+        data={data?.data?.data?.league_table?.map(
+          (item: any, index: number) => ({
+            ...item,
+            ...{ bgColor: index > 16 && "#dc2626" },
+          }),
+        )}
         onClick={(data: any) => {
-          console.log(data);
           router.push(`/season/${season_id}/team/${data?.id}`);
+          setCurrentTeam(data?.id);
+          setCurrentSeasonTeamList(leagueTable);
         }}
       />
     </div>

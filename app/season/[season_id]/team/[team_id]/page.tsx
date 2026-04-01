@@ -19,7 +19,8 @@ export const fetchData = async (season_id: any, team_id: any) => {
   const res = await fetch(
     `http://localhost:3000/api/team_season?season_id=${season_id}&team_id=${team_id}`,
   );
-  return await res.json();
+
+  return await res?.json();
 };
 
 export default page;

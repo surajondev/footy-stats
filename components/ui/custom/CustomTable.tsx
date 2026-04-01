@@ -32,7 +32,8 @@ const CustomTable = ({ header, data, onClick }: any) => {
           {data?.map((stat: any, index: number) => (
             <TableRow
               key={stat?.id}
-              className={`dark:bg-bground ${typeof onClick === "function" && "cursor-pointer"}`}
+              className={`dark:bg-background ${typeof onClick === "function" && "cursor-pointer"}`}
+              style={{ backgroundColor: stat?.bgColor }}
               onClick={() => onClick(stat)}
             >
               {header?.map((element: any) => {

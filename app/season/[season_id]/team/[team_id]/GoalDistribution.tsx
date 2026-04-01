@@ -59,7 +59,7 @@ const GoalDistribution = ({ name, data, fill, label }: any) => {
         </BarChart>
       </ChartContainer>
       <h2>
-        More {label} scored in{" "}
+        More {label} in{" "}
         {
           dataManipulation?.reduce((acc: any, curr: any) =>
             curr.value > acc.value ? curr : acc,

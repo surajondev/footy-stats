@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Input } from "./input";
 import { useState } from "react";
-import { ChevronDown, Search, Sun, Moon } from "lucide-react";
+import { ChevronDown, Search, Sun } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 import { Button } from "./button";
 import CustomSelect from "./custom/CustomSelect";
@@ -35,7 +35,13 @@ const TopNav = () => {
   const pathname = usePathname();
   const [search, setSearch] = useState("");
   const { setTheme, theme } = useTheme();
-  const { setSeason, season } = useAppContext();
+  const {
+    setSeason,
+    season,
+    currentTeam,
+    currentSeasonTeamList,
+    setCurrentTeam,
+  } = useAppContext();
   const router = useRouter();
   return (
     <div className="py-4 sticky top-0 bg-background z-100">
@@ -62,7 +68,7 @@ const TopNav = () => {
               </Link>
             );
           })}
-          {pathname?.startsWith("/season") && (
+          {pathname?.startsWith("/season") && !pathname?.includes("team") && (
             <CustomSelect
               list={seasonList}
               selected={season}
@@ -72,8 +78,31 @@ const TopNav = () => {
               }}
               trigger={
                 <div className="flex gap-2 items-center cursor-pointer">
-                  <p className="text-sm font-mono font-medium group">
+                  <p className="text-sm font-mono font-medium">
                     {seasonList?.find((ele: any) => ele?.id === season)?.name}
+                  </p>
+                  <ChevronDown className="size-4" />
+                </div>
+              }
+            />
+          )}
+          {pathname?.startsWith("/season") && pathname?.includes("team") && (
+            <CustomSelect
+              list={currentSeasonTeamList}
+              selected={currentTeam}
+              onSelect={(id: number) => {
+                setCurrentTeam(id);
+                router.push(`/season/${season}/team/${id}`);
+              }}
+              trigger={
+                <div className="flex gap-2 items-center cursor-pointer">
+                  <p className="text-sm font-mono font-medium">
+                    {
+                      currentSeasonTeamList?.find(
+                        (ele: any) => ele?.id === currentTeam,
+                        // @ts-ignore
+                      )?.name
+                    }
                   </p>
                   <ChevronDown className="size-4" />
                 </div>

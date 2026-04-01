@@ -13,7 +13,7 @@ const CustomSelect = ({ list, selected, onSelect, trigger }: any) => {
   return (
     <DropdownMenu open={open} onOpenChange={() => setOpen(!open)}>
       <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
-      <DropdownMenuContent className="max-h-[300px] no-scrollbar z-200">
+      <DropdownMenuContent className="max-h-[300px] min-w-[150px] no-scrollbar z-200">
         {list?.map((item: any) => {
           return (
             <div

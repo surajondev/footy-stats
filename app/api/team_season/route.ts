@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     `${BASE_URL_API}/league-teams?key=${process.env.FOOTY_STATS_KEY}&season_id=${season_id}&include=stats`,
   );
 
-  const data = await res.json();
+  const data = await res?.json();
   const currentTeamData: any = data?.data?.find(
     (ele: any) => ele?.id === parseInt(team_id || "0"),
   );
@@ -53,6 +53,29 @@ export async function GET(req: NextRequest) {
     return merged;
   };
 
+  const cornerComparison = () => {
+    const currentTeamCorners = [
+      {
+        id: currentTeamData?.id,
+        name: currentTeamData?.name,
+        corners: currentTeamData?.stats?.cornersTotal_overall,
+      },
+    ];
+
+    const cornerGoal = data?.data?.map((team: any) => {
+      if (team?.id === currentTeamData?.id) return;
+      return {
+        id: team?.id,
+        name: team?.name,
+        corners: team?.stats?.cornersTotal_overall,
+      };
+    });
+
+    cornerGoal.sort((a: any, b: any) => b.corners - a.corners);
+
+    return [...currentTeamCorners, ...cornerGoal?.splice(0, 4)];
+  };
+
   const payload = {
     id: team_id,
     name: currentTeamData?.name,
@@ -70,12 +93,20 @@ export async function GET(req: NextRequest) {
       goalScored(currentTeamData?.stats.seasonConceded_away),
     ),
     xg_for_avg_overall: currentTeamData?.stats?.xg_for_avg_overall,
-    xg_for_avg_home: currentTeamData?.stats?.xg_for_avg_overall,
+    xg_for_avg_home: currentTeamData?.stats?.xg_for_avg_home,
     xg_for_avg_away: currentTeamData?.stats?.xg_for_avg_away,
     xg_against_avg_overall: currentTeamData?.stats?.xg_against_avg_overall,
-    xg_against_avg_home: currentTeamData?.stats?.xg_against_avg_overall,
+    xg_against_avg_home: currentTeamData?.stats?.xg_against_avg_home,
     xg_against_avg_away: currentTeamData?.stats?.xg_against_avg_away,
+    cornersTotal_overall: currentTeamData?.stats?.cornersTotal_overall,
+    cornersAgainst_overall: currentTeamData?.stats?.cornersAgainst_overall,
+    cornerRation: (
+      currentTeamData?.stats?.cornersTotal_overall /
+      currentTeamData?.stats?.cornersAgainst_overall
+    ).toFixed(2),
+    cornersTotalAVG_overall: currentTeamData?.stats?.cornersTotalAVG_overall,
+    cornerComparison: cornerComparison(),
   };
 
-  return Response.json({ data: payload });
+  return Response.json({ success: true, data: payload });
 }
